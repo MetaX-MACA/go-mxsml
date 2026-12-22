@@ -119,6 +119,7 @@ var (
 	MxSmlSetBoardPowerLimit             = mxsmlWrapper.mxSmlSetBoardPowerLimit
 	MxSmlSetMetaXLinkState              = mxsmlWrapper.mxSmlSetMetaXLinkState
 	MxSmlTrainMetaXLink                 = mxsmlWrapper.mxSmlTrainMetaXLink
+	MxSmlGetMetaXLinkTrainResult        = mxsmlWrapper.mxSmlGetMetaXLinkTrainResult
 	MxSmlGetGlobalAddress               = mxsmlWrapper.mxSmlGetGlobalAddress
 	MxSmlCreateSuperpodConfigFile       = mxsmlWrapper.mxSmlCreateSuperpodConfigFile
 	MxSmlEnableMetaXLinkPort            = mxsmlWrapper.mxSmlEnableMetaXLinkPort

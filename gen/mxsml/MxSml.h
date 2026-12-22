@@ -1434,6 +1434,18 @@ typedef struct MxSmlMxlkTrainResult {
 } mxSmlMxlkTrainResult_t;
 
 /**
+ * @brief Get metaXLink train result on the node
+ *
+ * @param[out] result : the MetaXLink train result composed of an error code and error message
+ *
+ * @retval MXSML_Success                call was successful
+ * @retval MXSML_InvalidInput           the MetaXLink train result is null
+ * @retval MXSML_SysfsError             open sysfs file failure
+ */
+mxSmlReturn_t DECLDIR mxSmlGetMetaXLinkTrainResult(mxSmlMxlkTrainResult_t* result);
+
+
+/**
  * @brief Train metaXLink for all devices on the node
  *
  * @param[out] result : the MetaXLink train result composed of an error code and error message

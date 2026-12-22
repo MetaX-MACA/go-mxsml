@@ -1066,20 +1066,28 @@ func (m *MxSmlWrapper) mxSmlSetMetaXLinkState(deviceId uint32, state uint32) MxS
 	return mxSmlSetMetaXLinkState(deviceId, state)
 }
 
+func (m *MxSmlWrapper) mxSmlGetMetaXLinkTrainResult() (int32, string) {
+	result := MxSmlMxlkTrainResult{}
+	ret := mxSmlGetMetaXLinkTrainResult(&result)
+	if ret != MXSML_Success {
+		return -1, MxSmlGetErrorString(ret)
+	}
+
+	return result.Errcode, utils.ExtractInt8ArrayValidString(result.Message[:])
+}
+
 func (m *MxSmlWrapper) mxSmlTrainMetaXLink() error {
 	result := MxSmlMxlkTrainResult{}
 	ret := mxSmlTrainMetaXLink(&result)
 	if ret != MXSML_Success {
-		// the error code was not updated, the failure occurred before training
-		if result.Errcode == 0 {
-			return errors.New(MxSmlGetErrorString(ret))
-		}
-
-		// the error code was updated, return training result
-		return errors.New(utils.ExtractInt8ArrayValidString(result.Message[:]))
+		return errors.New(MxSmlGetErrorString(ret))
 	}
 
-	return nil
+	if result.Errcode == 1 {
+		return nil
+	}
+
+	return errors.New(utils.ExtractInt8ArrayValidString(result.Message[:]))
 }
 
 func (m *MxSmlWrapper) mxSmlGetGlobalAddress(deviceId uint32) (uint64, uint64, MxSmlReturn) {
